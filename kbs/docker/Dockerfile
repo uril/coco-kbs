@@ -44,6 +44,9 @@ COPY . .
 RUN cd kbs && make AS_FEATURE=coco-as-builtin FEATURES=pkcs11 ALIYUN=${ALIYUN} ARCH=${ARCH} && \
     make ARCH=${ARCH} install-kbs
 
+RUN cd kbs && make cli ATTESTER=tpm-attester,snp-attester && \
+    make install-cli
+
 # ubuntu:24.04
 FROM ubuntu@sha256:7c06e91f61fa88c08cc74f7e1b7c69ae24910d745357e0dfe1d2c0322aaf20f9
 ARG ARCH=x86_64
@@ -70,3 +73,4 @@ RUN apt-get update && \
     rm -rf /tmp/*
 
 COPY --from=builder /usr/local/bin/kbs /usr/local/bin/kbs
+COPY --from=builder /usr/local/bin/kbs-client /usr/local/bin/kbs-client
